@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AppIcon.svg with fewer, heavier shapes, so it still reads at 16 to 24 px. make-icons.sh uses it for those sizes. -->
+  <defs><clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#4a4048"/>
+    <path d="M0 128 H256" stroke="#1a1620" stroke-width="16"/>
+    <path d="M64 32 C112 64 112 112 64 112 C32 112 32 64 64 32 Z" fill="#ffb020"/>
+    <rect x="48" y="112" width="32" height="96" fill="#7a4a2a"/>
+    <path d="M176 112 L224 168 L176 224 L128 168 Z" fill="none" stroke="#9ae8ff" stroke-width="28" stroke-linejoin="miter"/>
+  </g>
+</svg>

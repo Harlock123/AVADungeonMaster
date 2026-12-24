@@ -68,6 +68,22 @@ globalization for every project: a warning fails the build, so keep it at zero.
   use a fresh temporary folder (`Helpers.TempSaves()`) and a silent `SoundManager`. The attract demo must never
   touch saved games. In-game screenshots (Ctrl+S) go to the Pictures folder.
 - **Line endings.** The sources use LF.
+- **The icon** is drawn in `src/AVADungeonMaster/Assets/AppIcon.svg` (and `AppIcon-small.svg`, simpler shapes for 16 to 24 px).
+  `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and the window's `Icon`),
+  `AppIcon.png` and `AppIcon.icns`; commit what it writes. A new window needs `Icon="/Assets/AppIcon.ico"`. On macOS
+  the build (`build.yml`, on a `macos-15` runner; the rest on Linux) puts the program in `AVADungeonMaster.app` with
+  `AppIcon.icns` and `packaging/macos/Info.plist`, then `codesign --force --sign -` seals the whole bundle ad hoc and
+  `codesign --verify --deep --strict` checks it; the arm64 build must start there (`--version`). There's no developer
+  ID or notarization, so users click **Open Anyway** in System Settings › Privacy & Security, with
+  `xattr -dr com.apple.quarantine AVADungeonMaster.app` as the fallback (README, `packaging/release-install.md`). On Linux,
+  `install-desktop` (`Desktop/DesktopEntry.cs`, run by `Program` before any window) writes
+  `~/.local/share/applications/avadungeonmaster.desktop` and the PNG; its `StartupWMClass` is the window's X11 class, the
+  assembly name `AVADungeonMaster`. The icon is original art: never the original game's logo, lettering or characters.
+- **One self-extracting file.** Publish with both `IncludeNativeLibrariesForSelfExtract` and
+  `IncludeAllContentForSelfExtract`: the second makes `AppContext.BaseDirectory` the folder it unpacks to, where
+  Silk.NET looks for OpenAL and the sounds are read. CI checks with `tools/check_single_file.py`.
+- **The version** is `<Version>` in `src/AVADungeonMaster/AVADungeonMaster.csproj`; `--version` (or `-v`) prints `AVADungeonMaster <version>` and CI checks
+  it, and the macOS build writes it into `Info.plist`.
 
 ## Making a change
 
@@ -79,6 +95,7 @@ globalization for every project: a warning fails the build, so keep it at zero.
 ## CI and releases
 
 `.github/workflows/build.yml` builds and tests every push and pull request with .NET 10. It then publishes
-self-contained single-file builds for win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64, kept as workflow
-artifacts. Only pushes to `main` replace the assets of the `latest` pre-release, and a `v*` tag makes a proper
-release. After a release it asks the portfolio site to rebuild, if the `SITE_REFRESH_TOKEN` secret is set.
+self-contained single-file builds for win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64 (the macOS ones on a `macos-15`
+runner, as a sealed `.app`), and checks each is one file and that it starts (`--version`). A tagged release's notes
+start with `packaging/release-install.md`. Every run keeps the builds as workflow artifacts for a day.
+Only pushes to `main` replace the assets of the `latest` pre-release, and a `v*` tag makes a proper release. After a release it asks the portfolio site to rebuild, if the `SITE_REFRESH_TOKEN` secret is set.

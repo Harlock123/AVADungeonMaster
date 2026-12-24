@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVADungeonMaster's icon: a burning torch in an iron sconce on a dungeon's stone wall, lighting a rune
+       carved beside it that glows blue with magic. Original art. The source of AppIcon.ico, AppIcon.png and
+       AppIcon.icns: run make-icons.sh after changing it. AppIcon-small.svg is the same picture with fewer, heavier
+       shapes, for 24 px and under. -->
+  <defs>
+    <radialGradient id="light" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#8a7a6a"/>
+      <stop offset="1" stop-color="#2a2430"/>
+    </radialGradient>
+    <radialGradient id="flame" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0" stop-color="#fff6c0"/>
+      <stop offset="0.5" stop-color="#ffb020"/>
+      <stop offset="1" stop-color="#e04a10"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffc060" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc060" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="runeglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#60d0ff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#60d0ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect x="8" y="8" width="240" height="240" rx="52"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="url(#light)"/>
+    <!-- stone courses -->
+    <g stroke="#1a1620" stroke-width="5" fill="none">
+      <path d="M0 64 H256 M0 128 H256 M0 192 H256"/>
+      <path d="M64 0 V64 M176 0 V64 M24 64 V128 M120 64 V128 M216 64 V128 M72 128 V192 M184 128 V192 M32 192 V256 M136 192 V256 M224 192 V256"/>
+    </g>
+    <circle cx="88" cy="92" r="80" fill="url(#halo)"/>
+    <!-- the sconce and torch -->
+    <path d="M60 176 H116 L104 192 H72 Z" fill="#3a3a44" stroke="#14121a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M80 112 H96 L92 180 H84 Z" fill="#7a4a2a" stroke="#14121a" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="74" y="140" width="28" height="12" rx="3" fill="#3a3a44" stroke="#14121a" stroke-width="4"/>
+    <path d="M88 28 C108 56 116 80 108 100 C102 114 74 114 68 100 C60 82 72 64 80 52 C82 66 86 70 90 72 C94 58 92 44 88 28 Z"
+          fill="url(#flame)" stroke="#8a2a08" stroke-width="4" stroke-linejoin="round"/>
+    <!-- a rune carved in the wall: a diamond crossed by a stroke, glowing -->
+    <circle cx="180" cy="160" r="60" fill="url(#runeglow)"/>
+    <g fill="none" stroke="#9ae8ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M180 116 L212 160 L180 204 L148 160 Z"/>
+      <path d="M180 132 V188 M160 146 L200 174"/>
+    </g>
+  </g>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#14121a" stroke-opacity="0.8" stroke-width="5"/>
+</svg>
